@@ -1,30 +1,15 @@
-# Auto Risk Scoring
+# Auto Insurance Risk Model
 
-After doing the insurance analytics project, I wanted to try building the actual scoring side — how do insurance companies decide what risk tier to put a customer in?
+I'm part of Gamma Iota Sigma at UGA, which is the insurance/risk management fraternity. A lot of what we hear about in meetings is underwriting — how insurers decide what premium to charge someone based on their risk profile. I wanted to actually build a version of that, not just hear it described.
 
-This is a simplified risk scoring model that takes driver data (age, driving history, vehicle type, claims history) and assigns a risk tier. Not production-grade, but it helped me understand the math behind underwriting decisions.
+So this is a simplified auto insurance risk scoring engine. It takes a driver profile — age, driving record, credit tier, prior claims, vehicle type, annual mileage, years licensed — and runs it through a weighted scoring function to produce a 0–100 composite risk score, then maps that score to one of five tiers (Very Low through Very High) with a corresponding premium multiplier. The weights themselves came from reading about how actuaries generally think about these factors, plus some educated guessing. Driving record gets the most weight (25%), then prior claims (18%), credit (15%), age (12%), annual mileage (10%), years licensed (7%), vehicle type (8%), and vehicle age (5%). Total adds to 100%.
 
-## How it works
+The data is synthetic — `generate_data.py` makes 10,000 synthetic policyholders with realistic-ish distributions. `risk_model.py` is the scoring engine. `analyze_portfolio.py` runs the model across the portfolio and produces the charts in `screenshots/`.
 
-- `generate_data.py` — creates synthetic driver profiles (since I obviously don't have real customer data)
-- `risk_model.py` — the scoring engine. Weighs factors like age, claims history, and vehicle type to produce a risk score and tier (low/medium/high)
-- `analyze_portfolio.py` — runs the model across a portfolio and generates summary stats
-- `screenshots/` — sample output
+![Risk Tier Distribution](screenshots/tier_distribution.png)
 
-## What I was trying to learn
+![Factor Importance](screenshots/factor_importance.png)
 
-- How weighted scoring models work in insurance
-- How different risk factors interact (young driver + sports car = very different score than young driver + sedan)
-- Basic portfolio analysis — what does the distribution of risk tiers look like across a customer base?
+Running it yourself: `pip install -r requirements.txt`, then `python generate_data.py && python risk_model.py && python analyze_portfolio.py`.
 
-## To run
-
-```bash
-python generate_data.py    # creates sample data
-python risk_model.py       # scores each profile
-python analyze_portfolio.py # summary stats + charts
-```
-
-## Context
-
-Built this alongside my GIS (Gamma Iota Sigma) membership at UGA. The fraternity focuses on insurance/risk management, and I wanted hands-on experience to go with the speaker events and workshops.
+Biggest thing I took away from building it: the premium you pay isn't one number — it's a weighted sum of factors, and a single change (a DUI, a new sports car) can shift you two tiers at once because several factors are correlated.
