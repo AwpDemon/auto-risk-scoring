@@ -4,12 +4,26 @@ I'm part of Gamma Iota Sigma at UGA, which is the insurance/risk management frat
 
 So this is a simplified auto insurance risk scoring engine. It takes a driver profile — age, driving record, credit tier, prior claims, vehicle type, annual mileage, years licensed — and runs it through a weighted scoring function to produce a 0–100 composite risk score, then maps that score to one of five tiers (Very Low through Very High) with a corresponding premium multiplier. The weights themselves came from reading about how actuaries generally think about these factors, plus some educated guessing. Driving record gets the most weight (25%), then prior claims (18%), credit (15%), age (12%), annual mileage (10%), years licensed (7%), vehicle type (8%), and vehicle age (5%). Total adds to 100%.
 
-The data is synthetic — `generate_data.py` makes 10,000 synthetic policyholders with realistic-ish distributions. `risk_model.py` is the scoring engine. `analyze_portfolio.py` runs the model across the portfolio and produces the charts in `screenshots/`.
+The data is synthetic — `generate_data.py` makes 3,200 synthetic policyholders with realistic-ish distributions. `risk_model.py` is the scoring engine. `analyze_portfolio.py` runs the model across the portfolio and produces the charts in `screenshots/`.
 
-![Risk Tier Distribution](screenshots/tier_distribution.png)
+![Risk tier distribution](screenshots/tier_distribution.png)
 
-![Factor Importance](screenshots/factor_importance.png)
+![Factor importance](screenshots/factor_importance.png)
 
-Running it yourself: `pip install -r requirements.txt`, then `python generate_data.py && python risk_model.py && python analyze_portfolio.py`.
+The follow-up question anyone paying actual premiums would ask is: does the scorecard actually predict who has a claim? `validate_model.py` backtests it. I synthesized a 12-month claim outcome using a separate hazard model (different functional form, added unobserved noise, so it's not grading its own homework), then compared the rule-based scorecard against a logistic regression fit on the same features.
 
-Biggest thing I took away from building it: the premium you pay isn't one number — it's a weighted sum of factors, and a single change (a DUI, a new sports car) can shift you two tiers at once because several factors are correlated.
+![ROC — scorecard vs logistic regression](screenshots/roc_comparison.png)
+
+The scorecard gets AUC 0.83 against the logit's 0.83 — essentially tied on ranking. That's the encouraging result: you can hand-tune a set of actuarial weights and get discrimination comparable to a model that saw the labels. What the scorecard *doesn't* get is calibration.
+
+![Calibration plot](screenshots/calibration_plot.png)
+
+The logit (Brier ~0.07) produces probabilities that match observed rates; the scorecard (Brier ~0.12) systematically over-predicts risk — the min-max normalization used to turn a 1-100 score into a probability doesn't know the base rate is ~11%. The scorecard ranks correctly but its "probabilities" are cosmetic. For a real pricing pipeline you'd keep the scorecard for communicability and overlay an isotonic calibration step on top.
+
+![Tier-level backtest](screenshots/tier_backtest.png)
+
+The backtest at tier level is what I'd actually show an underwriter: observed claim rate climbs monotonically from ~2% in Very Low to ~65% in Very High, which is what you want. The scorecard-implied column is the same over-prediction bias — ordering right, level wrong.
+
+Running it: `pip install -r requirements.txt`, then `python generate_data.py && python risk_model.py && python analyze_portfolio.py && python validate_model.py`.
+
+Biggest thing I took away from building it: a weighted-sum scorecard is surprisingly competitive on ranking, but calibrating probabilities is a separate problem from getting the rank order right. That's a distinction I hadn't appreciated until I plotted the two side by side.
