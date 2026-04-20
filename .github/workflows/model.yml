@@ -1,0 +1,44 @@
+name: model
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  score-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Synth data
+        run: python generate_data.py
+
+      - name: Score portfolio
+        run: python risk_model.py
+
+      - name: Portfolio charts
+        run: python analyze_portfolio.py
+
+      - name: Backtest vs logistic regression
+        run: python validate_model.py
+
+      - name: Check expected outputs
+        run: |
+          test -f data/scored_portfolio.csv
+          test -f screenshots/tier_distribution.png
+          test -f screenshots/roc_comparison.png
+          test -f screenshots/calibration_plot.png
+          test -f screenshots/tier_backtest.png
+          echo "model pipeline ran end-to-end"

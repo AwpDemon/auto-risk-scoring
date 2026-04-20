@@ -1,5 +1,15 @@
 # Auto Insurance Risk Model
 
+[![model](https://github.com/AwpDemon/insurance-risk-model/actions/workflows/model.yml/badge.svg)](https://github.com/AwpDemon/insurance-risk-model/actions/workflows/model.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![python](https://img.shields.io/badge/python-3.11-blue)
+
+**Highlights**
+- Hand-tuned actuarial scorecard scores 3,200 synthetic policyholders into 5 risk tiers with corresponding premium multipliers (0.80×–2.50×).
+- Backtest vs. logistic regression on synthesized 12-month claim outcomes: **scorecard AUC 0.83, logit AUC 0.83** — comparable ranking performance.
+- Calibration finding: scorecard is a ranker, not a probability source (**Brier 0.12 vs logit's 0.07**). README explains why and what to overlay.
+- Tier backtest is monotonic — observed claim rate rises **2% → 4% → 11% → 35% → 65%** across Very Low → Very High.
+
 I'm part of Gamma Iota Sigma at UGA, which is the insurance/risk management fraternity. A lot of what we hear about in meetings is underwriting — how insurers decide what premium to charge someone based on their risk profile. I wanted to actually build a version of that, not just hear it described.
 
 So this is a simplified auto insurance risk scoring engine. It takes a driver profile — age, driving record, credit tier, prior claims, vehicle type, annual mileage, years licensed — and runs it through a weighted scoring function to produce a 0–100 composite risk score, then maps that score to one of five tiers (Very Low through Very High) with a corresponding premium multiplier. The weights themselves came from reading about how actuaries generally think about these factors, plus some educated guessing. Driving record gets the most weight (25%), then prior claims (18%), credit (15%), age (12%), annual mileage (10%), years licensed (7%), vehicle type (8%), and vehicle age (5%). Total adds to 100%.
