@@ -16,11 +16,11 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
           cache: pip
 
       - name: Install deps
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
 
       - name: Synth data
         run: python generate_data.py
@@ -34,6 +34,12 @@ jobs:
       - name: Backtest vs logistic regression
         run: python validate_model.py
 
+      - name: Model card metrics (bootstrap CIs, recalibration, slices)
+        run: python model_card_metrics.py
+
+      - name: Unit + reproducibility tests
+        run: python -m pytest tests -v
+
       - name: Check expected outputs
         run: |
           test -f data/scored_portfolio.csv
@@ -41,4 +47,6 @@ jobs:
           test -f screenshots/roc_comparison.png
           test -f screenshots/calibration_plot.png
           test -f screenshots/tier_backtest.png
+          test -f screenshots/recalibration.png
+          test -f docs/model_card_metrics.json
           echo "model pipeline ran end-to-end"

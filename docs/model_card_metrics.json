@@ -1,0 +1,207 @@
+{
+  "data": {
+    "policyholders": 3200,
+    "test_rows": 960,
+    "train_rows": 2240,
+    "test_base_rate_pct": 11.15
+  },
+  "metrics_test": {
+    "scorecard_raw": {
+      "auc": 0.827,
+      "brier": 0.117,
+      "ece": 0.189,
+      "mean_predicted_pct": 30.1
+    },
+    "scorecard_platt": {
+      "auc": 0.827,
+      "brier": 0.077,
+      "ece": 0.027,
+      "mean_predicted_pct": 11.6
+    },
+    "scorecard_isotonic": {
+      "auc": 0.824,
+      "brier": 0.077,
+      "ece": 0.017,
+      "mean_predicted_pct": 11.8
+    },
+    "logit": {
+      "auc": 0.831,
+      "brier": 0.074,
+      "ece": 0.019,
+      "mean_predicted_pct": 11.4
+    }
+  },
+  "bootstrap_95ci_test": {
+    "n_resamples": 1000,
+    "scorecard_raw": {
+      "auc": [
+        0.7830450914814227,
+        0.868794135489525
+      ],
+      "brier": [
+        0.10866326889303356,
+        0.12500340906490634
+      ]
+    },
+    "scorecard_platt": {
+      "auc": [
+        0.7830450914814227,
+        0.868794135489525
+      ],
+      "brier": [
+        0.06468721777659138,
+        0.08993755478071656
+      ]
+    },
+    "scorecard_isotonic": {
+      "auc": [
+        0.7810135882545709,
+        0.8662915146187578
+      ],
+      "brier": [
+        0.06467941272596828,
+        0.08987366043925188
+      ]
+    },
+    "logit": {
+      "auc": [
+        0.7856314100992207,
+        0.8761728726589374
+      ],
+      "brier": [
+        0.06120797091649493,
+        0.0864435267868632
+      ]
+    }
+  },
+  "auc_gap_logit_minus_scorecard_95ci": [
+    -0.01725651015761597,
+    0.026755283292214826
+  ],
+  "tiers_test": [
+    {
+      "tier": "Very Low",
+      "n": 77,
+      "observed_claim_rate_pct": 1.3,
+      "scorecard_implied_pct": 7.9,
+      "isotonic_pct": 1.3
+    },
+    {
+      "tier": "Low",
+      "n": 472,
+      "observed_claim_rate_pct": 3.4,
+      "scorecard_implied_pct": 20.1,
+      "isotonic_pct": 4.2
+    },
+    {
+      "tier": "Medium",
+      "n": 269,
+      "observed_claim_rate_pct": 11.5,
+      "scorecard_implied_pct": 37.2,
+      "isotonic_pct": 11.2
+    },
+    {
+      "tier": "High",
+      "n": 117,
+      "observed_claim_rate_pct": 34.2,
+      "scorecard_implied_pct": 58.0,
+      "isotonic_pct": 38.6
+    },
+    {
+      "tier": "Very High",
+      "n": 25,
+      "observed_claim_rate_pct": 76.0,
+      "scorecard_implied_pct": 78.8,
+      "isotonic_pct": 68.2
+    }
+  ],
+  "slices_test": {
+    "gender_not_a_model_input": [
+      {
+        "group": "F",
+        "n": 483,
+        "mean_score": 33.4,
+        "pct_high_or_very_high": 16.4,
+        "observed_claim_rate_pct": 12.4,
+        "predicted_claim_rate_pct": 12.8,
+        "auc_within_group": 0.849
+      },
+      {
+        "group": "M",
+        "n": 477,
+        "mean_score": 32.7,
+        "pct_high_or_very_high": 13.2,
+        "observed_claim_rate_pct": 9.9,
+        "predicted_claim_rate_pct": 10.8,
+        "auc_within_group": 0.798
+      }
+    ],
+    "age_band": [
+      {
+        "group": "16-24",
+        "n": 111,
+        "mean_score": 45.9,
+        "pct_high_or_very_high": 46.8,
+        "observed_claim_rate_pct": 23.4,
+        "predicted_claim_rate_pct": 28.9,
+        "auc_within_group": 0.832
+      },
+      {
+        "group": "25-64",
+        "n": 799,
+        "mean_score": 31.2,
+        "pct_high_or_very_high": 10.9,
+        "observed_claim_rate_pct": 9.8,
+        "predicted_claim_rate_pct": 9.6,
+        "auc_within_group": 0.822
+      },
+      {
+        "group": "65+",
+        "n": 50,
+        "mean_score": 32.8,
+        "pct_high_or_very_high": 6.0,
+        "observed_claim_rate_pct": 6.0,
+        "predicted_claim_rate_pct": 8.6,
+        "auc_within_group": 0.865
+      }
+    ],
+    "credit_tier": [
+      {
+        "group": "excellent",
+        "n": 174,
+        "mean_score": 27.2,
+        "pct_high_or_very_high": 7.5,
+        "observed_claim_rate_pct": 5.7,
+        "predicted_claim_rate_pct": 7.1,
+        "auc_within_group": 0.864
+      },
+      {
+        "group": "good",
+        "n": 354,
+        "mean_score": 30.4,
+        "pct_high_or_very_high": 9.9,
+        "observed_claim_rate_pct": 6.8,
+        "predicted_claim_rate_pct": 8.9,
+        "auc_within_group": 0.811
+      },
+      {
+        "group": "fair",
+        "n": 288,
+        "mean_score": 36.1,
+        "pct_high_or_very_high": 18.1,
+        "observed_claim_rate_pct": 13.5,
+        "predicted_claim_rate_pct": 14.3,
+        "auc_within_group": 0.766
+      },
+      {
+        "group": "poor",
+        "n": 144,
+        "mean_score": 40.3,
+        "pct_high_or_very_high": 29.2,
+        "observed_claim_rate_pct": 23.6,
+        "predicted_claim_rate_pct": 19.5,
+        "auc_within_group": 0.821
+      }
+    ]
+  }
+}
